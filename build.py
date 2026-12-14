@@ -1,4 +1,4 @@
-V="1.1.0"
+V="1.2.0"
 NAME="Randhir Nursery"
 P={
 'leaf':'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.2-6 2.6-.5 4.8-2 6.3-4.2"/>',
@@ -34,8 +34,10 @@ WAP='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.
 def wai(c='ico'):
     return '<svg class="%s" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="%s"/></svg>'%(c,WAP)
 def ph(l,v='',ar='',img=None):
+    img = img or STOCK.get(l)
     if img:
-        return '<div class="ph img" style="--ar:%s"><img src="assets/img/%s?v=%s" alt="%s" loading="lazy" decoding="async"></div>'%(ar or '4/3',img,V,l)
+        src = img if img.startswith(('http://','https://')) else 'assets/img/%s?v=%s'%(img,V)
+        return '<div class="ph img" style="--ar:%s"><img src="%s" alt="%s" loading="lazy" decoding="async"></div>'%(ar or '4/3',src,l)
     return '<div class="ph %s" data-l="%s" role="img" aria-label="Placeholder image: %s"%s>%s</div>'%(v,l,l,(' style="--ar:%s"'%ar if ar else ''),ic('leaf'))
 def wal(msg,txt='Chat on WhatsApp',cls='bw',extra=''):
     return '<a class="btn %s %s" data-wa="%s" href="#">%s %s</a>'%(cls,extra,msg,wai(),txt)
@@ -71,6 +73,26 @@ def pghero(t,p,crumb):
     return '<section class="hero pg"><div class="wrap in"><div class="crumb">Home / %s</div><h1>%s</h1><p>%s</p></div></section>'%(crumb,t,p)
 def cta(t='Not sure what suits your space?',p='Send us a photo of your balcony, home or office and we will suggest the right plants.'):
     return '<section><div class="wrap"><div class="cta rv"><div><h2>%s</h2><p>%s</p></div><div class="acts">%s<a class="btn bl" href="contact.html">Contact us %s</a></div></div></div></section>'%(t,p,wal('Hello! I need help choosing plants for my space.'),ic('arrow','ar'))
+STOCK={
+    "Money plant": "https://images.pexels.com/photos/29139036/pexels-photo-29139036.jpeg?auto=compress&cs=tinysrgb&w=900",
+    "Snake plant": "https://images.pexels.com/photos/33370603/pexels-photo-33370603.jpeg?auto=compress&cs=tinysrgb&w=900",
+    "ZZ plant": "https://images.pexels.com/photos/36560089/pexels-photo-36560089.jpeg?auto=compress&cs=tinysrgb&w=900",
+    "Peace lily": "https://images.pexels.com/photos/21656893/pexels-photo-21656893.jpeg?auto=compress&cs=tinysrgb&w=900",
+    "Dahlia": "https://images.pexels.com/photos/38704206/pexels-photo-38704206.jpeg?auto=compress&cs=tinysrgb&w=900",
+    "Hibiscus": "https://images.pexels.com/photos/7858614/pexels-photo-7858614.jpeg?auto=compress&cs=tinysrgb&w=900",
+    "Lemon plant": "https://images.pexels.com/photos/18120054/pexels-photo-18120054.jpeg?auto=compress&cs=tinysrgb&w=900",
+    "Thuja hedge": "https://images.pexels.com/photos/4835964/pexels-photo-4835964.jpeg?auto=compress&cs=tinysrgb&w=900",
+    "Areca palm": "https://images.pexels.com/photos/5538833/pexels-photo-5538833.jpeg?auto=compress&cs=tinysrgb&w=900",
+    "Fruit Plants": "https://images.pexels.com/photos/18120054/pexels-photo-18120054.jpeg?auto=compress&cs=tinysrgb&w=900",
+    "Trees": "https://images.pexels.com/photos/5538833/pexels-photo-5538833.jpeg?auto=compress&cs=tinysrgb&w=900",
+    "Pots & Planters": "https://images.pexels.com/photos/37502469/pexels-photo-37502469.jpeg?auto=compress&cs=tinysrgb&w=900",
+    "Pots and planters": "https://images.pexels.com/photos/37502469/pexels-photo-37502469.jpeg?auto=compress&cs=tinysrgb&w=900",
+    "Soil and compost": "https://images.pexels.com/photos/4751959/pexels-photo-4751959.jpeg?auto=compress&cs=tinysrgb&w=900",
+    "Fertilisers": "https://images.pexels.com/photos/12247010/pexels-photo-12247010.jpeg?auto=compress&cs=tinysrgb&w=900",
+    "Garden tools": "https://images.pexels.com/photos/5218008/pexels-photo-5218008.jpeg?auto=compress&cs=tinysrgb&w=900",
+    "Seeds": "https://images.pexels.com/photos/7782201/pexels-photo-7782201.jpeg?auto=compress&cs=tinysrgb&w=900",
+    "Watering": "https://images.pexels.com/photos/4440534/pexels-photo-4440534.jpeg?auto=compress&cs=tinysrgb&w=900"
+}
 IMGS={'Bougainvillea':'c-flower.jpg','Rose':'c-rose.jpg'}
 def prod(n,cat,tag,v='',w=''):
     return '<article class="card rv zoom" data-cat="%s">%s<div class="bd"><span class="tag">%s</span><h3>%s</h3><p>Healthy, nursery-grown and ready to plant.</p>%s</div></article>'%(cat,ph(n,v,'1/1',IMGS.get(n)),tag,n,wal('Hi! I want to enquire about: '+n,'Ask price','bw','sm'))
