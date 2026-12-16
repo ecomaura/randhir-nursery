@@ -1,5 +1,5 @@
 (function(){
-var d=document,WA='919999999999';/* TODO: replace with the real WhatsApp number (country code + number, no +) */
+var d=document,WA='917209997313';/* WhatsApp: +91 72099 97313 */
 function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
 d.querySelectorAll('[data-wa]').forEach(function(a){a.href=wa(a.getAttribute('data-wa'));a.target='_blank';a.rel='noopener'});
 var hd=d.querySelector('.hd'),nav=d.querySelector('.nav'),bg=d.querySelector('.burger'),pr=d.getElementById('prog');

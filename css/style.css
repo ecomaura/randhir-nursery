@@ -15,6 +15,14 @@ section{padding:clamp(3.5rem,8vw,6.5rem) 0}
 .alt{background:var(--g1)}
 .ico{width:1.25em;height:1.25em;flex:none}
 #prog{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--pk);transform:scaleX(0);transform-origin:left;z-index:100}
+/* top contact bar */
+.tb{background:var(--g9);color:#fff;font-size:.85rem;font-weight:600}
+.tb .wrap{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.2rem 1.4rem;padding-top:.45rem;padding-bottom:.45rem}
+.tb .tbl{opacity:.75}
+.tb a{color:#fff;white-space:nowrap}
+.tb a:hover{text-decoration:underline}
+.ci a{color:inherit;font-weight:600}
+.ft li a[href^="tel"]:hover{text-decoration:underline}
 /* header */
 .hd{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:box-shadow .3s,border-color .3s,background .3s}
 .hd.sc{box-shadow:0 10px 30px -18px rgba(13,51,34,.4);border-color:var(--line)}

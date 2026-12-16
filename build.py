@@ -1,4 +1,4 @@
-V="1.2.0"
+V="1.3.1"
 NAME="Randhir Nursery"
 P={
 'leaf':'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.2-6 2.6-.5 4.8-2 6.3-4.2"/>',
@@ -55,6 +55,7 @@ def shell(file,title,desc,body):
 <link rel="stylesheet" href="css/style.css?v=%(v)s">
 </head><body>
 <div id="prog"></div>
+<div class="tb"><div class="wrap"><span class="tbl">Call us:</span><a href="tel:+919004066647">+91 90040 66647</a><a href="tel:+917209997313">+91 72099 97313</a><a href="tel:+917352889116">+91 73528 89116</a></div></div>
 <header class="hd"><div class="wrap"><a class="logo" href="index.html" aria-label="%(n)s home"><img src="assets/logo.svg?v=%(v)s" alt="" width="40" height="40"><span>Randhir<br>Nursery</span></a>
 <nav class="nav" id="nav" aria-label="Main">%(nav)s%(wb)s</nav>
 <div class="hr">%(wb2)s<button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav">%(menu)s</button></div></div></header>
@@ -64,7 +65,7 @@ def shell(file,title,desc,body):
 <div class="soc"><a href="#" aria-label="Instagram">%(i)s</a><a href="#" aria-label="Facebook">%(f)s</a><a href="#" aria-label="YouTube">%(y)s</a><a data-wa="Hello Randhir Nursery!" href="#" aria-label="WhatsApp">%(w)s</a></div></div>
 <div><h4>Explore</h4><ul>%(fl)s</ul></div>
 <div><h4>Popular</h4><ul><li><a href="plants.html">Indoor plants</a></li><li><a href="plants.html">Flowering plants</a></li><li><a href="gardening-essentials.html">Pots &amp; planters</a></li><li><a href="services.html">Balcony gardens</a></li></ul></div>
-<div><h4>Visit &amp; contact</h4><ul><li>Your nursery address, Mumbai</li><li>+91 99999 99999</li><li>hello@randhirnursery.example</li><li>Open daily, 8 am to 7 pm</li></ul></div>
+<div><h4>Visit &amp; contact</h4><ul><li>Your nursery address, Mumbai</li><li><a href=\"tel:+919004066647\">+91 90040 66647</a></li><li><a href=\"tel:+917209997313\">+91 72099 97313</a></li><li><a href=\"tel:+917352889116\">+91 73528 89116</a></li><li>hello@randhirnursery.example</li><li>Open daily, 8 am to 7 pm</li></ul></div>
 </div><div class="cp"><span>&copy; <span id="yr">2026</span> Randhir Nursery. All rights reserved.</span><span>Greener spaces, happier living.</span></div></div></footer>
 <a class="wa" data-wa="Hello Randhir Nursery! I would like to know more about your plants." href="#" aria-label="Chat with us on WhatsApp">%(w2)s</a>
 <script src="js/main.js?v=%(v)s" defer></script>
@@ -152,6 +153,6 @@ b+=cta()
 open('about.html','w').write(shell('about.html','About Us | Randhir Nursery','Learn about Randhir Nursery and our team.',b))
 # ---------- CONTACT
 b=pghero('Contact us','Visit the nursery, call us or send a message on WhatsApp.','Contact')
-info=[('pin','Visit us','Your nursery address, Mumbai'),('phone','Call','+91 99999 99999'),('mail','Email','hello@randhirnursery.example'),('clock','Opening hours','Daily, 8 am to 7 pm')]
+info=[('pin','Visit us','Your nursery address, Mumbai'),('phone','Call','<a href="tel:+919004066647">+91 90040 66647</a>, <a href="tel:+917209997313">+91 72099 97313</a>, <a href="tel:+917352889116">+91 73528 89116</a>'),('mail','Email','hello@randhirnursery.example'),('clock','Opening hours','Daily, 8 am to 7 pm')]
 b+='<section><div class="wrap split" style="align-items:start"><div class="rv">%s%s%s</div><div class="fm rv" style="--d:.1s"><h2 style="margin-bottom:1rem;font-size:1.7rem">Send us a message</h2><form id="wf"><label>Your name<input name="n" required autocomplete="name"></label><label>I am interested in<select name="t"><option>Indoor plants</option><option>Flowering plants</option><option>Fruit plants</option><option>Gardening essentials</option><option>Landscaping service</option></select></label><label>Message<textarea name="m" rows="4" placeholder="Tell us what you need"></textarea></label><button class="btn bw" type="submit">%s Send on WhatsApp</button></form></div></div></section>'%(''.join('<div class="ci">%s<div><b>%s</b><span>%s</span></div></div>'%(ic(i),a,t) for i,a,t in info),ph('Map placeholder: add your Google Maps embed','p4','16/9').replace('class="ph ','class="ph map '),'' ,wai())
 open('contact.html','w').write(shell('contact.html','Contact | Randhir Nursery','Contact Randhir Nursery by phone, email or WhatsApp.',b))
